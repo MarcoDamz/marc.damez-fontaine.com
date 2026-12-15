@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marc Damez-Fontaine · Data & IA</title>
+<meta name="description" content="Marc Damez-Fontaine accompagne les directions générales et métier pour faire de la donnée et de l'IA des leviers concrets de performance : stratégie, adoption, implémentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mist:#EDF0F2;
+  --paper:#FFFFFF;
+  --ink:#18222D;
+  --slate:#56636F;
+  --rule:#C9D1D8;
+  --teal:#0E5E58;
+  --teal-soft:#D5E6E3;
+  --amber:#E3A33B;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --text:"Newsreader", Georgia, serif;
+  --gutter:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--text);font-size:1.1875rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:var(--gutter)}
+.display{font-family:var(--display)}
+p{margin:0 0 1em}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(237,240,242,.92);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.mark{font-family:var(--display);font-weight:700;font-stretch:80%;font-size:1.15rem;letter-spacing:-.01em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.mark span{color:var(--teal)}
+.nav{display:flex;gap:26px;font-family:var(--display);font-size:.98rem}
+.nav a{text-decoration:none;color:var(--slate)}
+.nav a:hover{color:var(--ink)}
+.lang{display:flex;gap:6px}
+.lang button{display:flex;align-items:center;justify-content:center;width:40px;height:30px;padding:0;border:1.5px solid transparent;border-radius:4px;background:none;cursor:pointer;opacity:.5;transition:opacity .15s,border-color .15s}
+.lang button svg{width:26px;height:17px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(24,34,45,.15)}
+.lang button[aria-pressed="true"]{opacity:1;border-color:var(--ink)}
+.lang button:hover{opacity:1}
+@media (max-width:760px){.nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(56px,10vw,128px) 0 0}
+.hero h1{font-family:var(--display);font-weight:760;font-stretch:76%;font-size:clamp(2.5rem,9vw,8.6rem);font-variation-settings:'wdth' 76;line-height:.88;letter-spacing:-.035em;margin:0 0 .34em}
+.hero .lead{font-size:clamp(1.45rem,2.6vw,2.05rem);line-height:1.3;max-width:30ch;margin:0 0 .8em;font-weight:400}
+.hero .cred{color:var(--slate);max-width:60ch;font-size:1.1rem}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1.02rem;padding:14px 22px;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;background:none;transition:background .15s,color .15s}
+.btn.solid{background:var(--ink);color:var(--mist)}
+.btn.solid:hover{background:var(--teal);border-color:var(--teal)}
+.btn.ghost:hover{background:var(--ink);color:var(--mist)}
+.hero-offers{margin-top:clamp(56px,9vw,110px);border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr)}
+.hero-offers a{display:block;padding:20px 24px 26px 0;text-decoration:none;font-family:var(--display);font-weight:600;font-stretch:85%;font-size:clamp(1.15rem,1.9vw,1.55rem);line-height:1.15}
+.hero-offers a + a{padding-left:24px;border-left:1px solid var(--rule)}
+.hero-offers small{display:block;font-family:var(--text);font-weight:400;font-stretch:100%;font-size:1rem;color:var(--slate);margin-top:6px;line-height:1.4}
+.hero-offers a:hover{color:var(--teal)}
+@media (max-width:760px){
+  .hero-offers{grid-template-columns:1fr}
+  .hero-offers a + a{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .rise.d1{animation-delay:.12s}.rise.d2{animation-delay:.24s}.rise.d3{animation-delay:.36s}.rise.d4{animation-delay:.5s}
+  @keyframes rise{to{opacity:1;transform:none}}
+}
+
+/* ---------- sections ---------- */
+.block{padding:clamp(80px,11vw,150px) 0 0}
+.block-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 64px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.block-head h2{font-family:var(--display);font-weight:740;font-stretch:78%;font-size:clamp(2.5rem,6vw,4.6rem);line-height:.95;letter-spacing:-.025em;margin:0}
+.block-head p{color:var(--slate);margin:0;max-width:56ch}
+@media (max-width:860px){.block-head{grid-template-columns:1fr}}
+
+/* ---------- offers ---------- */
+.offer h3{font-family:var(--display);font-weight:700;font-stretch:82%;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.02;letter-spacing:-.015em;margin:0 0 14px}
+.offer .promise{font-size:1.3rem;line-height:1.45;max-width:46ch;margin-bottom:28px}
+.offer-main{background:var(--paper);padding:clamp(28px,4.5vw,56px);border-radius:3px}
+.method{list-style:none;margin:8px 0 34px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:step}
+.method li{position:relative;padding:58px 22px 0 0;counter-increment:step}
+.method li::before{content:counter(step);position:absolute;top:0;left:0;font-family:var(--display);font-weight:700;font-stretch:80%;font-size:1.05rem;width:40px;height:40px;border-radius:50%;background:var(--teal);color:var(--paper);display:flex;align-items:center;justify-content:center;z-index:1}
+.method li::after{content:"";position:absolute;top:19px;left:40px;right:0;height:2px;background:var(--teal-soft)}
+.method li:last-child::after{display:none}
+.method h4{font-family:var(--display);font-weight:650;font-stretch:90%;font-size:1.15rem;line-height:1.2;margin:0 0 8px}
+.method p{font-size:1rem;line-height:1.55;color:var(--slate);margin:0}
+@media (max-width:980px){
+  .method{grid-template-columns:1fr;gap:26px}
+  .method li{padding:0 0 0 60px}
+  .method li::after{top:40px;left:19px;right:auto;bottom:-26px;width:2px;height:auto}
+}
+.offer-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(48px,6vw,80px)}
+.offer-pair .offer{border-top:2px solid var(--ink);padding-top:28px}
+@media (max-width:860px){.offer-pair{grid-template-columns:1fr}}
+.items{list-style:none;margin:0 0 30px;padding:0}
+.items li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);font-size:1.06rem;line-height:1.45}
+.items li:first-child{border-top:1px solid var(--rule)}
+.items li::before{content:"";position:absolute;left:2px;top:1.05em;width:9px;height:9px;background:var(--teal)}
+.refs-link{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1rem;background:none;border:0;padding:6px 0;cursor:pointer;color:var(--teal);border-bottom:1.5px solid currentColor}
+.refs-link:hover{color:var(--ink)}
+.refs-link .n{display:inline-flex;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--teal-soft);color:var(--teal);font-size:.85rem;align-items:center;justify-content:center}
+
+/* ---------- formats ---------- */
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+@media (max-width:860px){.formats{grid-template-columns:1fr}}
+.format h3{font-family:var(--display);font-weight:700;font-stretch:84%;font-size:1.7rem;line-height:1.05;margin:0 0 4px}
+.format .dur{font-family:var(--display);font-weight:500;color:var(--teal);font-size:1.05rem;margin:0 0 16px}
+.format p{font-size:1.06rem;line-height:1.55}
+.weeks{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:22px 0 8px;height:34px}
+.weeks span{background:var(--paper);border-radius:1px;position:relative;overflow:hidden}
+.weeks span.on{background:var(--teal)}
+.weeks span.soft{background:var(--teal-soft)}
+.weeks span.days{background:var(--paper)}
+.weeks span.days::before,.weeks span.days.two::after{content:"";position:absolute;left:0;right:0;height:20%;background:var(--teal)}
+.weeks span.days::before{top:8%}
+.weeks span.days.two::after{top:36%}
+.weeks-axis{display:flex;justify-content:space-between;font-family:var(--display);font-size:.8rem;color:var(--slate)}
+
+/* ---------- references ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:26px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-family:var(--display);font-size:.82rem;color:var(--slate)}
+.field select{appearance:none;-webkit-appearance:none;font-family:var(--display);font-size:.98rem;padding:10px 38px 10px 14px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2318222D' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;min-width:210px;cursor:pointer}
+.field select.active{border-color:var(--teal);background-color:var(--teal-soft)}
+.toolbar .spacer{flex:1}
+.reset{align-self:flex-end;background:none;border:0;font-family:var(--display);font-size:.95rem;color:var(--slate);text-decoration:underline;cursor:pointer;padding:10px 4px}
+.reset[hidden]{display:none}
+.views{align-self:flex-end;display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.views button{border:0;background:none;padding:9px 18px;font-family:var(--display);font-size:.95rem;cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--mist)}
+.count{font-family:var(--display);font-size:1rem;color:var(--slate);margin:0 0 14px}
+.count strong{color:var(--ink);font-weight:650}
+
+.matrix{background:var(--paper);border-radius:3px;padding:8px 18px 18px;overflow-x:auto}
+.mgrid{display:grid;grid-template-columns:minmax(190px,1.5fr) repeat(8,minmax(92px,1fr));min-width:1010px}
+.mgrid .ch{font-family:var(--display);font-size:.84rem;line-height:1.2;color:var(--slate);padding:14px 8px 12px;display:flex;align-items:flex-end;border-bottom:2px solid var(--ink)}
+.mgrid .ch.hl{color:var(--ink);font-weight:650}
+.mgrid .rh{font-family:var(--display);font-size:.95rem;line-height:1.2;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);display:flex;align-items:center}
+.mgrid .rh.hl{font-weight:650;color:var(--teal)}
+.mgrid .cell{border-bottom:1px solid var(--rule);border-left:1px solid #E6EAED;padding:9px 8px;display:flex;flex-wrap:wrap;gap:6px;align-content:center;min-height:46px}
+.dot{width:18px;height:18px;border-radius:50%;border:0;padding:0;background:var(--teal);cursor:pointer;transition:transform .15s,opacity .25s,background .15s}
+.dot:hover,.dot:focus-visible{transform:scale(1.35);background:var(--amber)}
+.dot.off{opacity:.13}
+.dot.on{box-shadow:0 0 0 3px var(--teal-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-family:var(--display);font-size:.88rem;color:var(--slate)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--teal);margin-right:7px;vertical-align:-1px}
+.legend i.dim{opacity:.18}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--mist);font-family:var(--display);font-size:.9rem;line-height:1.3;padding:8px 12px;border-radius:5px;max-width:280px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.tip.show{opacity:1;transform:none}
+
+.rlist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rlist li{border-bottom:1px solid var(--rule)}
+.rlist button{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.4fr) minmax(0,1.6fr);gap:6px 28px;width:100%;text-align:left;background:none;border:0;padding:20px 4px;cursor:pointer;align-items:baseline}
+.rlist button:hover{background:rgba(255,255,255,.6)}
+.rlist .ind{font-family:var(--display);font-size:.92rem;color:var(--slate)}
+.rlist .ttl{font-family:var(--display);font-weight:620;font-stretch:90%;font-size:1.22rem;line-height:1.25}
+.rlist .fns{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--display);font-size:.8rem;line-height:1;padding:6px 10px;border-radius:999px;background:var(--teal-soft);color:var(--teal);white-space:nowrap}
+.chip.ink{background:var(--ink);color:var(--mist)}
+@media (max-width:760px){.rlist button{grid-template-columns:1fr}}
+.empty{padding:40px 0;color:var(--slate)}
+
+/* ---------- fiche ---------- */
+dialog.fiche{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(620px,100%);max-width:100%;background:var(--paper);color:var(--ink)}
+dialog.fiche::backdrop{background:rgba(24,34,45,.45)}
+@media (prefers-reduced-motion:no-preference){
+  dialog.fiche[open]{animation:slidein .28s cubic-bezier(.2,.7,.2,1)}
+  @keyframes slidein{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+}
+.fiche-in{padding:clamp(26px,4vw,48px);min-height:100%;display:flex;flex-direction:column}
+.fiche-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+.fiche-ind{font-family:var(--display);font-size:1rem;color:var(--teal);font-weight:600}
+.close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.close:hover{background:var(--ink);color:var(--paper)}
+.fiche h3{font-family:var(--display);font-weight:720;font-stretch:80%;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.02;letter-spacing:-.015em;margin:0 0 30px}
+.fiche h4{font-family:var(--display);font-weight:650;font-size:1rem;margin:0 0 6px;color:var(--slate)}
+.fiche section{padding:18px 0;border-top:1px solid var(--rule)}
+.fiche section p{margin:0;font-size:1.12rem;line-height:1.6}
+.fiche .tags{margin-top:auto;padding-top:26px;display:flex;flex-direction:column;gap:12px}
+.fiche .tags div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fiche .tags span.lbl{font-family:var(--display);font-size:.88rem;color:var(--slate);margin-right:4px}
+.fiche .tags button.chip{border:0;cursor:pointer}
+.fiche .tags button.chip:hover{background:var(--teal);color:var(--paper)}
+.nav-refs{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.nav-refs button{background:none;border:0;font-family:var(--display);font-size:.95rem;color:var(--slate);cursor:pointer;padding:8px 0;text-decoration:underline}
+.nav-refs button:disabled{visibility:hidden}
+
+/* ---------- contact ---------- */
+.contact{margin-top:clamp(90px,12vw,160px);background:var(--ink);color:var(--mist)}
+.contact .wrap{padding-block:clamp(64px,9vw,120px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px;align-items:end}
+.contact h2{font-family:var(--display);font-weight:740;font-stretch:78%;font-size:clamp(2.6rem,6.5vw,5rem);line-height:.95;letter-spacing:-.025em;margin:0}
+.contact p{color:#B9C3CC;max-width:44ch}
+.contact .btn{border-color:var(--mist);color:var(--mist)}
+.contact .btn.solid{background:var(--mist);color:var(--ink)}
+.contact .btn.solid:hover{background:var(--amber);border-color:var(--amber)}
+.contact .btn.ghost:hover{background:var(--mist);color:var(--ink)}
+.contact .mail{font-family:var(--display);font-size:1.05rem;color:#B9C3CC;margin-top:18px}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#8C98A3;font-family:var(--display);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:22px;border-top:1px solid #2C3844}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="mark" href="#">Marc Damez-Fontaine<span>.</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#offres" data-i18n="nav.offers"></a>
+      <a href="#formats" data-i18n="nav.formats"></a>
+      <a href="#references" data-i18n="nav.refs"></a>
+      <a href="#contact" data-i18n="nav.contact"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" aria-label="Français" title="Français">
+        <svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg>
+      </button>
+      <button type="button" data-lang="en" aria-label="English" title="English">
+        <svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="rise">Marc Damez&#8209;Fontaine</h1>
+      <p class="lead rise d1" data-i18n="hero.lead"></p>
+      <p class="cred rise d2" data-i18n="hero.cred"></p>
+      <div class="ctas rise d3">
+        <a class="btn solid" href="#contact" data-i18n="hero.cta1"></a>
+        <a class="btn ghost" href="#references" data-i18n="hero.cta2"></a>
+      </div>
+      <div class="hero-offers rise d4">
+        <a href="#offre-cdao"><span data-i18n="off.cdao"></span><small data-i18n="hero.o1"></small></a>
+        <a href="#offre-adopt"><span data-i18n="off.adopt"></span><small data-i18n="hero.o2"></small></a>
+        <a href="#offre-build"><span data-i18n="off.build"></span><small data-i18n="hero.o3"></small></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="offres">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 data-i18n="offers.title"></h2>
+        <p data-i18n="offers.intro"></p>
+      </div>
+
+      <article class="offer offer-main" id="offre-cdao">
+        <h3 data-i18n="off.cdao"></h3>
+        <p class="promise" data-i18n="cdao.promise"></p>
+        <ol class="method">
+          <li><h4 data-i18n="cdao.s1t"></h4><p data-i18n="cdao.s1"></p></li>
+          <li><h4 data-i18n="cdao.s2t"></h4><p data-i18n="cdao.s2"></p></li>
+          <li><h4 data-i18n="cdao.s3t"></h4><p data-i18n="cdao.s3"></p></li>
+          <li><h4 data-i18n="cdao.s4t"></h4><p data-i18n="cdao.s4"></p></li>
+          <li><h4 data-i18n="cdao.s5t"></h4><p data-i18n="cdao.s5"></p></li>
+        </ol>
+        <button class="refs-link" type="button" data-offer="cdao"><span data-i18n="offers.see"></span><span class="n"></span></button>
+      </article>
+
+      <div class="offer-pair">
+        <article class="offer" id="offre-adopt">
+          <h3 data-i18n="off.adopt"></h3>
+          <p class="promise" data-i18n="adopt.promise"></p>
+          <ul class="items" data-list="adopt.items"></ul>
+          <button class="refs-link" type="button" data-offer="adopt"><span data-i18n="offers.see"></span><span class="n"></span></button>
+        </article>
+        <article class="offer" id="offre-build">
+          <h3 data-i18n="off.build"></h3>
+          <p class="promise" data-i18n="build.promise"></p>
+          <ul class="items" data-list="build.items"></ul>
+          <button class="refs-link" type="button" data-offer="build"><span data-i18n="offers.see"></span><span class="n"></span></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="formats">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 data-i18n="formats.title"></h2>
+        <p data-i18n="formats.intro"></p>
+      </div>
+      <div class="formats">
+        <article class="format">
+          <h3 data-i18n="f1.t"></h3>
+          <p class="dur" data-i18n="f1.d"></p>
+          <p data-i18n="f1.p"></p>
+          <div class="weeks" data-pattern="diag" aria-hidden="true"></div>
+          <div class="weeks-axis" aria-hidden="true"><span data-i18n="axis.start"></span><span data-i18n="axis.end"></span></div>
+        </article>
+        <article class="format">
+          <h3 data-i18n="f2.t"></h3>
+          <p class="dur" data-i18n="f2.d"></p>
+          <p data-i18n="f2.p"></p>
+          <div class="weeks" data-pattern="mission" aria-hidden="true"></div>
+          <div class="weeks-axis" aria-hidden="true"><span data-i18n="axis.start"></span><span data-i18n="axis.end"></span></div>
+        </article>
+        <article class="format">
+          <h3 data-i18n="f3.t"></h3>
+          <p class="dur" data-i18n="f3.d"></p>
+          <p data-i18n="f3.p"></p>
+          <div class="weeks" data-pattern="shared" aria-hidden="true"></div>
+          <div class="weeks-axis" aria-hidden="true"><span data-i18n="axis.start"></span><span data-i18n="axis.end"></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="references">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 data-i18n="refs.title"></h2>
+        <p data-i18n="refs.intro"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="field"><label for="f-off" data-i18n="filter.off"></label><select id="f-off"></select></div>
+        <div class="field"><label for="f-ind" data-i18n="filter.ind"></label><select id="f-ind"></select></div>
+        <div class="field"><label for="f-fn" data-i18n="filter.fn"></label><select id="f-fn"></select></div>
+        <button class="reset" type="button" id="reset" hidden data-i18n="filter.reset"></button>
+        <span class="spacer"></span>
+        <div class="views" role="group" aria-label="Affichage">
+          <button type="button" data-view="matrix" aria-pressed="true" data-i18n="view.matrix"></button>
+          <button type="button" data-view="list" aria-pressed="false" data-i18n="view.list"></button>
+        </div>
+      </div>
+
+      <p class="count" id="count" aria-live="polite"></p>
+      <div id="view-matrix">
+        <div class="matrix"><div class="mgrid" id="mgrid"></div></div>
+        <div class="legend"><span><i></i><span data-i18n="legend.on"></span></span><span><i class="dim"></i><span data-i18n="legend.off"></span></span></div>
+      </div>
+      <div id="view-list" hidden><ul class="rlist" id="rlist"></ul></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="contact.title"></h2>
+      </div>
+      <div>
+        <p data-i18n="contact.p"></p>
+        <div class="ctas">
+          <a class="btn solid" id="mail-btn" href="mailto:marc@damez-fontaine.com" data-i18n="contact.cta"></a>
+          <a class="btn ghost" id="li-btn" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+        </div>
+        <p class="mail">marc@damez-fontaine.com</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> Marc Damez-Fontaine</span><span data-i18n="footer.note"></span></div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<dialog class="fiche" id="fiche" aria-labelledby="fiche-title">
+  <div class="fiche-in">
+    <div class="fiche-top">
+      <span class="fiche-ind" id="fiche-ind"></span>
+      <button class="close" type="button" id="fiche-close" data-i18n-aria="fiche.close">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    </div>
+    <h3 id="fiche-title"></h3>
+    <section><h4 data-i18n="fiche.ctx"></h4><p id="fiche-ctx"></p></section>
+    <section><h4 data-i18n="fiche.act"></h4><p id="fiche-act"></p></section>
+    <section><h4 data-i18n="fiche.res"></h4><p id="fiche-res"></p></section>
+    <div class="tags">
+      <div id="fiche-off"></div>
+      <div id="fiche-fn"></div>
+    </div>
+    <div class="nav-refs">
+      <button type="button" id="fiche-prev" data-i18n="fiche.prev"></button>
+      <button type="button" id="fiche-next" data-i18n="fiche.next"></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ================================================================
+   Contenu éditable : textes, taxonomies et références
+   ================================================================ */
+const CONFIG = {
+  email: "marc@damez-fontaine.com",
+  linkedin: "" // ex. "https://www.linkedin.com/in/..." ; laisser vide pour masquer le bouton
+};
+
+const I18N = {
+  fr: {
+    "meta.title": "Marc Damez-Fontaine · Data & IA",
+    "nav.offers": "Offres", "nav.formats": "Formats", "nav.refs": "Références", "nav.contact": "Contact",
+    "hero.lead": "Faire de la donnée et de l'IA des leviers concrets de performance pour les métiers, de la stratégie jusqu'au produit en production.",
+    "hero.cred": "Docteur en machine learning, ancien Managing Director Data & IA chez PwC, plus de vingt ans dans la donnée et l'IA. J'accompagne les directions générales et les directions métier, en responsabilité de direction, en mission ou à temps partagé.",
+    "hero.cta1": "Me contacter", "hero.cta2": "Parcourir les références",
+    "hero.o1": "Stratégie, feuille de route, gouvernance et investissements",
+    "hero.o2": "Formation, déploiement et changement des pratiques",
+    "hero.o3": "Des outils et services data & IA mis en production",
+    "off.cdao": "Chief Data & AI Officer", "off.adopt": "Adoption & formation IA", "off.build": "Implémentation & delivery",
+    "offers.title": "Trois façons d'intervenir",
+    "offers.intro": "De la décision stratégique à la mise en production, chaque offre peut être engagée seule ou combinée aux autres. Chacune renvoie aux références qui l'illustrent.",
+    "offers.see": "Voir les références associées",
+    "cdao.promise": "Donner une direction claire à la data et à l'IA, alignée sur la stratégie de l'entreprise, et la tenir dans la durée. Une méthode en cinq étapes, menée avec la direction générale et les directions métier.",
+    "cdao.s1t": "Stratégie business", "cdao.s1": "Partir des ambitions et des irritants des métiers pour identifier où la donnée et l'IA créent réellement de la valeur.",
+    "cdao.s2t": "Feuille de route priorisée par la valeur", "cdao.s2": "Évaluer chaque cas d'usage selon sa valeur, sa faisabilité, son coût et son risque, puis l'ordonner en vagues de livraison.",
+    "cdao.s3t": "Gouvernance", "cdao.s3": "Comité IA, Data Office, charte d'usage, qualité des données et conformité (RGPD, AI Act, hébergement des données).",
+    "cdao.s4t": "Choix des outils, make or buy", "cdao.s4": "Comparer plateformes, éditeurs et développements internes sur le coût total, la souveraineté et la capacité à passer à l'échelle.",
+    "cdao.s5t": "Plan d'investissement", "cdao.s5": "Traduire la feuille de route en business cases, budget pluriannuel et jalons de mesure de la valeur, prêts à être arbitrés en comité exécutif.",
+    "adopt.promise": "Passer de l'accès aux outils à un vrai changement dans la façon de travailler, de façon encadrée et mesurée.",
+    "adopt.items": [
+      "Déploiement d'une plateforme IA d'entreprise : vagues, accès, connecteurs, budgets par profil",
+      "Parcours de formation par population, des dirigeants aux experts techniques",
+      "Réseau de Champions IA et communautés de pratique",
+      "Hackathons et ateliers de détection de cas d'usage",
+      "Charte d'usage et bonnes pratiques au quotidien",
+      "Mesure de l'adoption et conduite du changement"
+    ],
+    "build.promise": "Concevoir, construire et mettre en production des outils et services data & IA qui tiennent dans la durée.",
+    "build.items": [
+      "Cadrage avec les métiers et ateliers de design thinking",
+      "POC, MVP puis passage à l'échelle",
+      "IA générative et agentique : RAG, agents, MCP",
+      "Machine learning prédictif et aide à la décision",
+      "Architecture de plateformes data & IA sur AWS, Azure et GCP",
+      "Industrialisation : MLOps, CI/CD, Build / Run, product ownership"
+    ],
+    "formats.title": "Formats d'intervention",
+    "formats.intro": "Le format s'ajuste à votre besoin : un éclairage rapide, un objectif à atteindre ou un accompagnement dans la durée. Les frises ci-dessous montrent la forme de l'engagement sur un trimestre.",
+    "f1.t": "Diagnostic flash", "f1.d": "2 à 3 semaines",
+    "f1.p": "Un état des lieux et des priorités claires : maturité data & IA, cas d'usage à fort potentiel, premières recommandations pour la direction.",
+    "f2.t": "Mission", "f2.d": "De quelques semaines à quelques mois",
+    "f2.p": "Un objectif défini et un livrable : cadrer une feuille de route, livrer un MVP, déployer une plateforme ou un programme d'adoption.",
+    "f3.t": "Temps partagé", "f3.d": "1 à 2 jours par semaine",
+    "f3.p": "Un rôle de Chief Data & AI Officer dans la durée, aux côtés de la direction générale, pour piloter la feuille de route, les équipes et les partenaires.",
+    "axis.start": "Semaine 1", "axis.end": "Semaine 12",
+    "refs.title": "Références",
+    "refs.intro": "Une sélection de missions et de programmes, présentés de façon anonyme. Chaque référence est classée par industrie et par fonction métier : filtrez, puis ouvrez une fiche pour en lire le détail.",
+    "filter.off": "Offre", "filter.ind": "Industrie", "filter.fn": "Fonction métier",
+    "filter.alloff": "Toutes les offres", "filter.allind": "Toutes les industries", "filter.allfn": "Toutes les fonctions",
+    "filter.reset": "Effacer les filtres",
+    "view.matrix": "Matrice", "view.list": "Liste",
+    "count.one": "{n} référence", "count.many": "{n} références", "count.of": "sur {t}",
+    "legend.on": "Référence correspondant aux filtres", "legend.off": "Hors filtres",
+    "empty": "Aucune référence ne correspond à cette combinaison. Effacez un filtre pour élargir la sélection.",
+    "fiche.ctx": "Enjeu", "fiche.act": "Intervention", "fiche.res": "Apport",
+    "fiche.offers": "Offre", "fiche.fns": "Fonctions",
+    "fiche.prev": "Référence précédente", "fiche.next": "Référence suivante", "fiche.close": "Fermer la fiche",
+    "contact.title": "Parlons de votre projet",
+    "contact.p": "Une transformation à lancer, une feuille de route à challenger, un outil à mettre en production ? Écrivez-moi : je réponds personnellement.",
+    "contact.cta": "Écrire un e-mail",
+    "footer.note": "Références présentées de façon anonyme"
+  },
+  en: {
+    "meta.title": "Marc Damez-Fontaine · Data & AI",
+    "nav.offers": "Services", "nav.formats": "Formats", "nav.refs": "References", "nav.contact": "Contact",
+    "hero.lead": "Turning data and AI into tangible performance levers for the business, from strategy all the way to products in production.",
+    "hero.cred": "PhD in machine learning, former Managing Director Data & AI at PwC, more than twenty years in data and AI. I work alongside executive committees and business leaders, in a leadership role, on a project basis or part-time.",
+    "hero.cta1": "Get in touch", "hero.cta2": "Browse references",
+    "hero.o1": "Strategy, roadmap, governance and investment",
+    "hero.o2": "Training, rollout and new ways of working",
+    "hero.o3": "Data & AI tools and services, in production",
+    "off.cdao": "Chief Data & AI Officer", "off.adopt": "AI adoption & training", "off.build": "Implementation & delivery",
+    "offers.title": "Three ways to work together",
+    "offers.intro": "From strategic decisions to production, each service can be engaged on its own or combined with the others. Each one links to the references that illustrate it.",
+    "offers.see": "See related references",
+    "cdao.promise": "Give data and AI a clear direction, aligned with the company's strategy, and keep it on course over time. A five-step method, run with the executive team and business leaders.",
+    "cdao.s1t": "Business strategy", "cdao.s1": "Start from business ambitions and pain points to identify where data and AI genuinely create value.",
+    "cdao.s2t": "Value-driven roadmap", "cdao.s2": "Assess each use case on value, feasibility, cost and risk, then sequence them into delivery waves.",
+    "cdao.s3t": "Governance", "cdao.s3": "AI committee, Data Office, usage policy, data quality and compliance (GDPR, AI Act, data residency).",
+    "cdao.s4t": "Tool selection, make or buy", "cdao.s4": "Compare platforms, vendors and in-house builds on total cost, sovereignty and ability to scale.",
+    "cdao.s5t": "Investment plan", "cdao.s5": "Turn the roadmap into business cases, a multi-year budget and value milestones, ready for executive committee decisions.",
+    "adopt.promise": "Move from access to tools to a real change in the way people work, with the right guardrails and clear measurement.",
+    "adopt.items": [
+      "Enterprise AI platform rollout: waves, access, connectors, budgets by profile",
+      "Learning paths by audience, from executives to technical experts",
+      "AI Champions network and communities of practice",
+      "Hackathons and use-case discovery workshops",
+      "Usage policy and everyday good practice",
+      "Adoption measurement and change management"
+    ],
+    "build.promise": "Design, build and run data & AI tools and services that last.",
+    "build.items": [
+      "Scoping with business teams and design thinking workshops",
+      "POC, MVP, then scale-up",
+      "Generative and agentic AI: RAG, agents, MCP",
+      "Predictive machine learning and decision support",
+      "Data & AI platform architecture on AWS, Azure and GCP",
+      "Industrialisation: MLOps, CI/CD, build / run, product ownership"
+    ],
+    "formats.title": "Engagement formats",
+    "formats.intro": "The format adapts to your need: a quick assessment, a defined objective or long-term support. The strips below show the shape of each engagement over a quarter.",
+    "f1.t": "Rapid assessment", "f1.d": "2 to 3 weeks",
+    "f1.p": "A clear picture and clear priorities: data & AI maturity, high-potential use cases and first recommendations for leadership.",
+    "f2.t": "Project", "f2.d": "From a few weeks to a few months",
+    "f2.p": "A defined objective and deliverable: shape a roadmap, ship an MVP, roll out a platform or an adoption programme.",
+    "f3.t": "Part-time", "f3.d": "1 to 2 days a week",
+    "f3.p": "A long-term Chief Data & AI Officer role alongside the executive team, steering the roadmap, the teams and the partners.",
+    "axis.start": "Week 1", "axis.end": "Week 12",
+    "refs.title": "References",
+    "refs.intro": "A selection of engagements and programmes, presented anonymously. Each reference is tagged by industry and business function: filter, then open a sheet to read the details.",
+    "filter.off": "Service", "filter.ind": "Industry", "filter.fn": "Business function",
+    "filter.alloff": "All services", "filter.allind": "All industries", "filter.allfn": "All functions",
+    "filter.reset": "Clear filters",
+    "view.matrix": "Matrix", "view.list": "List",
+    "count.one": "{n} reference", "count.many": "{n} references", "count.of": "of {t}",
+    "legend.on": "Reference matching the filters", "legend.off": "Filtered out",
+    "empty": "No reference matches this combination. Clear a filter to widen the selection.",
+    "fiche.ctx": "Challenge", "fiche.act": "What I did", "fiche.res": "Outcome",
+    "fiche.offers": "Service", "fiche.fns": "Functions",
+    "fiche.prev": "Previous reference", "fiche.next": "Next reference", "fiche.close": "Close",
+    "contact.title": "Let's talk about your project",
+    "contact.p": "A transformation to launch, a roadmap to challenge, a tool to put into production? Write to me: I answer personally.",
+    "contact.cta": "Send an email",
+    "footer.note": "References presented anonymously"
+  }
+};
+
+const TAXO = {
+  off: {
+    cdao:  {fr:"Chief Data & AI Officer", en:"Chief Data & AI Officer"},
+    adopt: {fr:"Adoption & formation IA", en:"AI adoption & training"},
+    build: {fr:"Implémentation & delivery", en:"Implementation & delivery"}
+  },
+  ind: {
+    energy:       {fr:"Énergie & utilities", en:"Energy & utilities"},
+    aero:         {fr:"Aéronautique & défense", en:"Aerospace & defence"},
+    telecom:      {fr:"Télécoms", en:"Telecoms"},
+    environment:  {fr:"Services à l'environnement", en:"Environmental services"},
+    insurance:    {fr:"Assurance", en:"Insurance"},
+    software:     {fr:"Logiciel", en:"Software"},
+    construction: {fr:"Construction & immobilier", en:"Construction & real estate"},
+    industry:     {fr:"Industrie", en:"Manufacturing"},
+    transport:    {fr:"Transport & mobilité", en:"Transport & mobility"},
+    public:       {fr:"Secteur public & santé", en:"Public sector & health"},
+    finance:      {fr:"Finance & investissement", en:"Finance & investment"},
+    services:     {fr:"Conseil & services professionnels", en:"Consulting & professional services"},
+    multi:        {fr:"Groupes multi-activités", en:"Multi-business groups"}
+  },
+  fn: {
+    strategy:    {fr:"Direction générale & stratégie", en:"Leadership & strategy"},
+    ops:         {fr:"Opérations & production", en:"Operations & production"},
+    supply:      {fr:"Achats & supply chain", en:"Procurement & supply chain"},
+    engineering: {fr:"Ingénierie & qualité", en:"Engineering & quality"},
+    sales:       {fr:"Commercial & clients", en:"Sales & customers"},
+    finance:     {fr:"Finance & risques", en:"Finance & risk"},
+    it:          {fr:"DSI & data", en:"IT & data"},
+    hr:          {fr:"RH & formation", en:"HR & learning"}
+  }
+};
+
+/* Chaque référence : industrie, fonctions, offres, puis textes FR / EN. */
+const REFS = [
+  { id:"compteurs", ind:"energy", fn:["ops","supply","finance"], off:["build","cdao"],
+    fr:{t:"Analytics et IA pour un programme national de compteurs communicants",
+        c:"Piloter un déploiement à l'échelle nationale, avec de très nombreux intervenants terrain et une chaîne d'approvisionnement sous tension.",
+        a:"Responsable Analytics & IA du dispositif pendant plusieurs années : modèles prédictifs et automatisations pour les interventions terrain et la supply chain, tableaux de bord de pilotage de la performance, appui au contract management des achats.",
+        r:"Un programme piloté par la donnée sur l'ensemble de la chaîne, des opérations aux achats, avec des gains significatifs à la clé."},
+    en:{t:"Analytics and AI for a national smart-meter programme",
+        c:"Steering a nationwide rollout with a large field workforce and a supply chain under pressure.",
+        a:"Head of Analytics & AI for the programme over several years: predictive models and automation for field operations and the supply chain, performance dashboards, support to procurement contract management.",
+        r:"A programme steered by data from operations to procurement, delivering significant gains."}},
+  { id:"non-conformites", ind:"aero", fn:["ops","engineering"], off:["build"],
+    fr:{t:"Prioriser les non-conformités de production par le machine learning",
+        c:"Sur une chaîne d'assemblage, un backlog de défauts difficile à prioriser, et des impacts en aval mal anticipés.",
+        a:"Conception et déploiement d'un scoring qui prédit l'impact d'un défaut sur la suite de la production et son coût de réparation, intégré à la plateforme data du groupe.",
+        r:"Un backlog traité selon l'impact réel des défauts, et un planning de production mieux tenu."},
+    en:{t:"Prioritising production non-conformities with machine learning",
+        c:"On an assembly line, a defect backlog that was hard to prioritise, with poorly anticipated downstream impacts.",
+        a:"Designed and deployed a score predicting each defect's downstream impact and repair cost, integrated into the group's data platform.",
+        r:"A backlog handled according to real impact, and a production schedule that holds better."}},
+  { id:"rag-documentation", ind:"aero", fn:["engineering","it"], off:["build","cdao"],
+    fr:{t:"Feuille de route IA et assistant RAG pour la résolution de problèmes",
+        c:"Une documentation technique des non-conformités dense et hétérogène, longue à exploiter par les équipes.",
+        a:"Feuille de route IA de l'entité, puis MVP d'assistant RAG pour la résolution de problèmes et la documentation technique, piloté par jalons de maturité technologique (TRL).",
+        r:"Une documentation intégrée plus rapidement et un premier cas d'IA générative industrialisable."},
+    en:{t:"AI roadmap and RAG assistant for problem solving",
+        c:"Dense, heterogeneous technical documentation of non-conformities, slow for teams to work with.",
+        a:"AI roadmap for the business unit, then an MVP RAG assistant for problem solving and technical documentation, managed through technology readiness levels (TRL).",
+        r:"Faster documentation and a first generative AI use case ready to scale."}},
+  { id:"data-platform", ind:"aero", fn:["it"], off:["cdao"],
+    fr:{t:"Stratégie de refonte d'une plateforme data",
+        c:"Une plateforme data vieillissante qui freinait les nouveaux usages analytiques et IA.",
+        a:"Étude stratégique, scénarios d'architecture cible et feuille de route de refonte, construits avec les équipes data, architecture et sécurité.",
+        r:"Une trajectoire de modernisation partagée et prête à être arbitrée."},
+    en:{t:"Data platform redesign strategy",
+        c:"An ageing data platform holding back new analytics and AI uses.",
+        a:"Strategic study, target architecture scenarios and redesign roadmap, built with the data, architecture and security teams.",
+        r:"A shared modernisation path, ready for decision."}},
+  { id:"benchmark-prix", ind:"aero", fn:["sales"], off:["build"],
+    fr:{t:"IA agentique pour le benchmark des prix concurrents",
+        c:"Une veille tarifaire manuelle, chronophage et incomplète.",
+        a:"Conception d'agents IA qui collectent, structurent et comparent les prix publiés par les concurrents.",
+        r:"Une veille automatisée, plus fréquente et plus complète."},
+    en:{t:"Agentic AI for competitor price benchmarking",
+        c:"Manual, time-consuming and incomplete price monitoring.",
+        a:"Designed AI agents that collect, structure and compare competitors' published prices.",
+        r:"Automated monitoring, more frequent and more complete."}},
+  { id:"saas-sales", ind:"software", fn:["sales","finance"], off:["build"],
+    fr:{t:"Transformation commerciale d'un éditeur SaaS",
+        c:"Réduire l'attrition client et accélérer le recouvrement.",
+        a:"Programme de transformation Sales : modèle d'attrition mis en production, pilotage de la performance du recouvrement, ciblage des actions par valeur client.",
+        r:"Des équipes commerciales qui concentrent leurs efforts sur les clients à risque et à forte valeur."},
+    en:{t:"Sales transformation for a SaaS software vendor",
+        c:"Reducing customer churn and speeding up collections.",
+        a:"Sales transformation programme: churn model put into production, collections performance management, actions targeted by customer value.",
+        r:"Sales teams focusing their effort on at-risk, high-value customers."}},
+  { id:"genai-cabinet", ind:"services", fn:["hr","strategy"], off:["adopt","cdao"],
+    fr:{t:"Programme d'IA générative pour un grand cabinet de conseil",
+        c:"Faire adopter l'IA générative par l'ensemble des consultants, avec des exigences fortes de confidentialité.",
+        a:"Pilotage du déploiement et de l'adoption : formation de tous les consultants, hackathons, détection et priorisation des cas d'usage, mobilisation des associés, gouvernance avec un comité IA central et des référents par practice.",
+        r:"Une IA générative utilisée au quotidien, et encadrée."},
+    en:{t:"Generative AI programme for a large consulting firm",
+        c:"Getting every consultant to adopt generative AI under strict confidentiality requirements.",
+        a:"Led rollout and adoption: training for all consultants, hackathons, use-case discovery and prioritisation, partner engagement, governance with a central AI committee and practice-level leads.",
+        r:"Generative AI used every day, within a clear framework."}},
+  { id:"plateforme-ia", ind:"services", fn:["it","strategy"], off:["cdao","adopt"],
+    fr:{t:"Choix et déploiement d'une plateforme IA d'entreprise",
+        c:"Équiper un cabinet international d'une IA d'entreprise compatible avec les contraintes de ses clients.",
+        a:"Comparaison de plusieurs plateformes (coût total, RGPD, AI Act, résidence des données), déploiement en vagues avec SSO, budgets par profil et connecteurs, charte IT & IA, réseau de Champions.",
+        r:"Un outil choisi sur des critères objectifs, et une adoption organisée dès le départ."},
+    en:{t:"Selecting and rolling out an enterprise AI platform",
+        c:"Equipping an international firm with enterprise AI compatible with its clients' constraints.",
+        a:"Compared several platforms (total cost, GDPR, AI Act, data residency), rolled out in waves with SSO, budgets by profile and connectors, IT & AI policy, Champions network.",
+        r:"A tool chosen on objective criteria, with adoption organised from day one."}},
+  { id:"agents-ontologie", ind:"services", fn:["strategy"], off:["build"],
+    fr:{t:"Analyse d'entreprise par agents IA experts",
+        c:"Accélérer l'analyse stratégique et ESG d'une entreprise à partir de sources nombreuses et dispersées.",
+        a:"Conception d'un outil où des agents IA spécialisés raisonnent sur une ontologie métier commune.",
+        r:"Des analyses plus rapides, structurées et traçables."},
+    en:{t:"Company analysis with expert AI agents",
+        c:"Speeding up strategic and ESG analysis of a company from many scattered sources.",
+        a:"Designed a tool in which specialised AI agents reason over a shared business ontology.",
+        r:"Faster, structured and traceable analyses."}},
+  { id:"finance-telecom", ind:"telecom", fn:["finance","hr"], off:["adopt"],
+    fr:{t:"Démocratiser la data auprès des équipes finance d'un opérateur",
+        c:"Des équipes de contrôle de gestion dépendantes de l'IT pour chaque analyse.",
+        a:"Programme de formation et d'outillage en self-service, accompagnement des premiers cas d'usage portés par les métiers.",
+        r:"Des équipes finance autonomes sur leurs analyses."},
+    en:{t:"Democratising data for an operator's finance teams",
+        c:"Financial controllers depending on IT for every analysis.",
+        a:"Training and self-service tooling programme, coaching on the first business-led use cases.",
+        r:"Finance teams autonomous in their analyses."}},
+  { id:"pilotage-programme", ind:"telecom", fn:["strategy"], off:["build"],
+    fr:{t:"Pilotage de la performance d'un programme de transformation",
+        c:"Donner à la direction une vision fiable de l'avancement et des bénéfices d'un programme à plusieurs chantiers.",
+        a:"Modèle de données et tableaux de bord d'analyse multidimensionnelle pour suivre avancement, risques et bénéfices.",
+        r:"Des comités de pilotage fondés sur des données partagées."},
+    en:{t:"Performance management for a transformation programme",
+        c:"Giving leadership a reliable view of progress and benefits across a multi-workstream programme.",
+        a:"Data model and multidimensional dashboards tracking progress, risks and benefits.",
+        r:"Steering committees grounded in shared data."}},
+  { id:"safe-groupe", ind:"environment", fn:["it","strategy"], off:["cdao","build"],
+    fr:{t:"Transformation digitale et data au niveau d'un groupe",
+        c:"Accélérer la livraison des projets digitaux et data dans un groupe multi-activités.",
+        a:"Accompagnement du programme de transformation et déploiement d'une méthodologie agile à l'échelle (SAFe).",
+        r:"Un cadre de delivery commun aux équipes métier et IT."},
+    en:{t:"Group-level digital and data transformation",
+        c:"Speeding up delivery of digital and data projects across a multi-business group.",
+        a:"Supported the transformation programme and rolled out an agile-at-scale method (SAFe).",
+        r:"A delivery framework shared by business and IT teams."}},
+  { id:"provisions", ind:"insurance", fn:["finance","it"], off:["build"],
+    fr:{t:"Refonte d'un logiciel de calcul de provisions techniques",
+        c:"Un outil actuariel critique devenu difficile à maintenir.",
+        a:"Refonte de l'application vers une architecture moderne, avec reprise et contrôle des règles de calcul.",
+        r:"Un outil plus fiable et plus simple à faire évoluer."},
+    en:{t:"Rebuilding a technical reserves calculation tool",
+        c:"A critical actuarial tool that had become hard to maintain.",
+        a:"Rebuilt the application on a modern architecture, migrating and validating the calculation rules.",
+        r:"A more reliable tool that is easier to evolve."}},
+  { id:"data-academy", ind:"insurance", fn:["hr","it"], off:["adopt"],
+    fr:{t:"Data Academy pour un groupe d'assurance et d'assistance",
+        c:"Diffuser une culture data commune à des équipes internationales.",
+        a:"Conception et animation d'un parcours de formation : data management, gouvernance, data visualisation.",
+        r:"Un socle de compétences partagé entre métiers et équipes data."},
+    en:{t:"Data Academy for an insurance and assistance group",
+        c:"Spreading a common data culture across international teams.",
+        a:"Designed and delivered a learning path: data management, governance, data visualisation.",
+        r:"A skills foundation shared by business and data teams."}},
+  { id:"achats-construction", ind:"construction", fn:["supply"], off:["cdao","build"],
+    fr:{t:"Cas d'usage d'IA et d'automatisation pour les achats",
+        c:"Identifier où l'analytique et l'automatisation peuvent transformer la fonction achats d'un grand groupe international.",
+        a:"Ateliers de design thinking avec les acheteurs, priorisation des cas d'usage et réalisation de POC d'IA.",
+        r:"Un portefeuille priorisé et des premiers résultats tangibles."},
+    en:{t:"AI and automation use cases for procurement",
+        c:"Finding where analytics and automation can transform procurement in a large international group.",
+        a:"Design thinking workshops with buyers, use-case prioritisation and AI proofs of concept.",
+        r:"A prioritised portfolio and first tangible results."}},
+  { id:"produits-immobilier", ind:"construction", fn:["strategy"], off:["build"],
+    fr:{t:"Conception de produits data pour l'immobilier",
+        c:"Imaginer de nouveaux services fondés sur la donnée.",
+        a:"Sessions de design thinking avec les équipes métier pour concevoir et prototyper des produits data.",
+        r:"Des concepts de produits testés auprès de leurs futurs utilisateurs."},
+    en:{t:"Designing data products for real estate",
+        c:"Imagining new data-driven services.",
+        a:"Design thinking sessions with business teams to design and prototype data products.",
+        r:"Product concepts tested with their future users."}},
+  { id:"relocalisation", ind:"industry", fn:["supply"], off:["build"],
+    fr:{t:"Produit de sécurisation et de relocalisation des approvisionnements",
+        c:"Pendant la crise sanitaire, des chaînes d'approvisionnement exposées à des ruptures.",
+        a:"Lancement d'un produit d'IA qui identifie les dépendances critiques et des options de relocalisation, de la conception au go-to-market.",
+        r:"Une vision claire des fournisseurs à risque et des alternatives de sourcing."},
+    en:{t:"Supply security and reshoring product",
+        c:"During the health crisis, supply chains exposed to disruption.",
+        a:"Launched an AI product identifying critical dependencies and reshoring options, from design to go-to-market.",
+        r:"A clear view of at-risk suppliers and sourcing alternatives."}},
+  { id:"mobilites", ind:"transport", fn:["ops","it"], off:["build"],
+    fr:{t:"Delivery agile pour une autorité organisatrice des mobilités",
+        c:"Livrer des services numériques dans un environnement public exigeant.",
+        a:"Organisation et animation du delivery en Scrum avec les équipes métier et techniques.",
+        r:"Des livraisons régulières et un backlog piloté par la valeur."},
+    en:{t:"Agile delivery for a public transport authority",
+        c:"Delivering digital services in a demanding public environment.",
+        a:"Set up and ran Scrum delivery with business and technical teams.",
+        r:"Regular releases and a value-driven backlog."}},
+  { id:"sante-publique", ind:"public", fn:["strategy"], off:["build"],
+    fr:{t:"Analytics augmentées par l'IA pour la santé publique",
+        c:"Aider des décideurs à exploiter rapidement des données nombreuses et hétérogènes.",
+        a:"Conception d'outils d'analyse combinant visualisation et IA pour éclairer la décision.",
+        r:"Des décisions mieux documentées."},
+    en:{t:"AI-augmented analytics for public health",
+        c:"Helping decision-makers quickly use large, heterogeneous data.",
+        a:"Designed analysis tools combining visualisation and AI to inform decisions.",
+        r:"Better-documented decisions."}},
+  { id:"formation-defense", ind:"aero", fn:["hr"], off:["adopt"],
+    fr:{t:"Programmes de formation à l'IA pour une agence de défense",
+        c:"Faire monter en compétences des ingénieurs sur les techniques d'IA.",
+        a:"Conception et animation de formations en machine learning, vision par ordinateur, deep learning et IA générative.",
+        r:"Des équipes capables d'évaluer et de piloter des projets d'IA."},
+    en:{t:"AI training programmes for a defence agency",
+        c:"Upskilling engineers on AI techniques.",
+        a:"Designed and delivered training in machine learning, computer vision, deep learning and generative AI.",
+        r:"Teams able to assess and steer AI projects."}},
+  { id:"saas-stockage", ind:"energy", fn:["finance","it"], off:["build"],
+    fr:{t:"SaaS de business plans pour le stockage par batteries",
+        c:"Évaluer la rentabilité d'investissements dans le stockage d'électricité sur des marchés volatils.",
+        a:"Responsabilité produit et technologie d'un SaaS en production : roadmap R&D, releases, CI/CD, déploiement client, gestion des incidents.",
+        r:"Un produit fiable, livré en continu aux clients."},
+    en:{t:"Business-plan SaaS for battery storage",
+        c:"Assessing the profitability of electricity storage investments in volatile markets.",
+        a:"Product and technology owner of a SaaS in production: R&D roadmap, releases, CI/CD, customer deployment, incident management.",
+        r:"A reliable product, continuously delivered to customers."}},
+  { id:"risque-physique", ind:"finance", fn:["finance"], off:["build"],
+    fr:{t:"Impact financier du risque climatique physique",
+        c:"Traduire les aléas climatiques en impacts financiers sur des portefeuilles d'actifs.",
+        a:"Conception d'un prototype d'évaluation en architecture Python trois tiers, adopté par les experts du domaine.",
+        r:"Une méthode outillée, réutilisable d'une mission à l'autre."},
+    en:{t:"Financial impact of physical climate risk",
+        c:"Translating climate hazards into financial impacts on asset portfolios.",
+        a:"Designed an assessment prototype on a three-tier Python architecture, adopted by the domain experts.",
+        r:"A tooled method, reusable from one engagement to the next."}},
+  { id:"modeles-operationnels", ind:"multi", fn:["strategy","it"], off:["cdao"],
+    fr:{t:"Feuilles de route et modèles opérationnels Data & IA",
+        c:"Structurer la data et l'IA dans des groupes à plusieurs business units.",
+        a:"Feuilles de route présentées en comité exécutif, modèles opérationnels (Data Office, centres d'excellence, PMO), plateformes communes définies avec l'architecture, la sécurité et le cloud ; due diligences Data / IT.",
+        r:"Une organisation data & IA claire et des investissements arbitrés."},
+    en:{t:"Data & AI roadmaps and operating models",
+        c:"Structuring data and AI in groups with several business units.",
+        a:"Roadmaps presented to executive committees, operating models (Data Office, centres of excellence, PMO), shared platforms defined with architecture, security and cloud teams; Data / IT due diligences.",
+        r:"A clear data & AI organisation and investment decisions made."}}
+];
+
+/* ================================================================
+   Logique
+   ================================================================ */
+const state = { lang:"fr", off:"", ind:"", fn:"", view:"matrix", current:null };
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const t = k => (I18N[state.lang][k] ?? I18N.fr[k] ?? k);
+const lbl = (group, key) => TAXO[group][key][state.lang];
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+
+function matches(r){
+  return (!state.off || r.off.includes(state.off))
+      && (!state.ind || r.ind === state.ind)
+      && (!state.fn  || r.fn.includes(state.fn));
+}
+
+function applyText(){
+  document.documentElement.lang = state.lang;
+  document.title = t("meta.title");
+  $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  $$("[data-list]").forEach(ul => {
+    ul.innerHTML = "";
+    t(ul.dataset.list).forEach(txt => { const li = document.createElement("li"); li.textContent = txt; ul.appendChild(li); });
+  });
+  $$(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+  $$(".refs-link").forEach(b => { b.querySelector(".n").textContent = REFS.filter(r => r.off.includes(b.dataset.offer)).length; });
+  buildSelects();
+  render();
+  if (state.current && $("#fiche").open) openFiche(state.current, true);
+}
+
+function buildSelects(){
+  const fill = (sel, group, allKey, val) => {
+    sel.innerHTML = "";
+    const o0 = new Option(t(allKey), ""); sel.add(o0);
+    Object.keys(TAXO[group]).forEach(k => {
+      if (group !== "off" && !REFS.some(r => group === "ind" ? r.ind === k : r.fn.includes(k))) return;
+      sel.add(new Option(lbl(group,k), k));
+    });
+    sel.value = val;
+    sel.classList.toggle("active", !!val);
+  };
+  fill($("#f-off"), "off", "filter.alloff", state.off);
+  fill($("#f-ind"), "ind", "filter.allind", state.ind);
+  fill($("#f-fn"),  "fn",  "filter.allfn",  state.fn);
+}
+
+function render(){
+  const visible = REFS.filter(matches);
+  const n = visible.length;
+  const any = !!(state.off || state.ind || state.fn);
+  $("#reset").hidden = !any;
+  let c = (n === 1 ? t("count.one") : t("count.many")).replace("{n}", n);
+  $("#count").innerHTML = "<strong>" + c + "</strong>" + (any ? " " + t("count.of").replace("{t}", REFS.length) : "");
+  $$("#f-off,#f-ind,#f-fn").forEach(s => s.classList.toggle("active", !!s.value));
+
+  // Matrice
+  const inds = Object.keys(TAXO.ind).filter(k => REFS.some(r => r.ind === k));
+  const fns = Object.keys(TAXO.fn);
+  const g = $("#mgrid");
+  g.innerHTML = "";
+  const corner = document.createElement("div"); corner.className = "ch"; g.appendChild(corner);
+  fns.forEach(f => { const d = document.createElement("div"); d.className = "ch" + (state.fn === f ? " hl" : ""); d.textContent = lbl("fn", f); g.appendChild(d); });
+  inds.forEach(i => {
+    const rh = document.createElement("div"); rh.className = "rh" + (state.ind === i ? " hl" : ""); rh.textContent = lbl("ind", i); g.appendChild(rh);
+    fns.forEach(f => {
+      const cell = document.createElement("div"); cell.className = "cell";
+      REFS.filter(r => r.ind === i && r.fn.includes(f)).forEach(r => {
+        const b = document.createElement("button");
+        const on = matches(r);
+        b.type = "button";
+        b.className = "dot " + (on ? (any ? "on" : "") : "off");
+        b.dataset.id = r.id;
+        b.setAttribute("aria-label", r[state.lang].t);
+        if (!on) b.tabIndex = -1;
+        cell.appendChild(b);
+      });
+      g.appendChild(cell);
+    });
+  });
+
+  // Liste
+  const ul = $("#rlist");
+  ul.innerHTML = "";
+  if (!n){
+    const li = document.createElement("li"); li.className = "empty"; li.textContent = t("empty"); ul.appendChild(li);
+  }
+  visible.forEach(r => {
+    const li = document.createElement("li");
+    const b = document.createElement("button"); b.type = "button"; b.dataset.id = r.id;
+    const ind = document.createElement("span"); ind.className = "ind"; ind.textContent = lbl("ind", r.ind);
+    const ttl = document.createElement("span"); ttl.className = "ttl"; ttl.textContent = r[state.lang].t;
+    const fns2 = document.createElement("span"); fns2.className = "fns";
+    r.fn.forEach(f => { const s = document.createElement("span"); s.className = "chip"; s.textContent = lbl("fn", f); fns2.appendChild(s); });
+    b.append(ind, ttl, fns2); li.appendChild(b); ul.appendChild(li);
+  });
+
+  $("#view-matrix").hidden = state.view !== "matrix";
+  $("#view-list").hidden = state.view !== "list";
+  $$(".views button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
+}
+
+function setFilter(patch){
+  Object.assign(state, patch);
+  buildSelects();
+  render();
+}
+
+/* ---------- fiche ---------- */
+function openFiche(id, keepOpen){
+  const r = REFS.find(x => x.id === id); if (!r) return;
+  state.current = id;
+  const L = r[state.lang];
+  $("#fiche-ind").textContent = lbl("ind", r.ind);
+  $("#fiche-title").textContent = L.t;
+  $("#fiche-ctx").textContent = L.c;
+  $("#fiche-act").textContent = L.a;
+  $("#fiche-res").textContent = L.r;
+  const mk = (box, label, group, keys, filterKey) => {
+    box.innerHTML = "";
+    const s = document.createElement("span"); s.className = "lbl"; s.textContent = label; box.appendChild(s);
+    keys.forEach(k => {
+      const b = document.createElement("button"); b.type = "button";
+      b.className = "chip" + (group === "off" ? " ink" : "");
+      b.textContent = lbl(group, k);
+      b.addEventListener("click", () => { closeFiche(); setFilter({off:"",ind:"",fn:"",[filterKey]:k}); document.getElementById("references").scrollIntoView(); });
+      box.appendChild(b);
+    });
+  };
+  mk($("#fiche-off"), t("fiche.offers"), "off", r.off, "off");
+  mk($("#fiche-fn"),  t("fiche.fns"),    "fn",  r.fn,  "fn");
+  const seq = REFS.filter(matches).length ? REFS.filter(matches) : REFS;
+  const idx = seq.findIndex(x => x.id === id);
+  $("#fiche-prev").disabled = idx <= 0;
+  $("#fiche-next").disabled = idx < 0 || idx >= seq.length - 1;
+  $("#fiche-prev").onclick = () => openFiche(seq[idx-1].id, true);
+  $("#fiche-next").onclick = () => openFiche(seq[idx+1].id, true);
+  const d = $("#fiche");
+  if (!d.open){ d.showModal(); }
+  if (!keepOpen) $("#fiche-close").focus();
+  d.scrollTop = 0;
+}
+function closeFiche(){ const d = $("#fiche"); if (d.open) d.close(); }
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(el){
+  const r = REFS.find(x => x.id === el.dataset.id); if (!r) return;
+  tip.textContent = r[state.lang].t;
+  const b = el.getBoundingClientRect();
+  tip.classList.add("show");
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = Math.min(Math.max(8, b.left + b.width/2 - w/2), window.innerWidth - w - 8);
+  let y = b.top - h - 10; if (y < 8) y = b.bottom + 10;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip(){ tip.classList.remove("show"); }
+
+/* ---------- semaines (formats) ---------- */
+function drawWeeks(){
+  $$(".weeks").forEach(w => {
+    const p = w.dataset.pattern; w.innerHTML = "";
+    for (let i = 0; i < 12; i++){
+      const s = document.createElement("span");
+      if (p === "diag" && i < 3) s.className = "on";
+      if (p === "mission") s.className = i < 9 ? "on" : (i < 11 ? "soft" : "");
+      if (p === "shared") s.className = "days" + (i % 3 === 1 ? " two" : "");
+      w.appendChild(s);
+    }
+  });
+}
+
+/* ---------- init ---------- */
+(function init(){
+  const saved = store.get("lang");
+  state.lang = (saved === "fr" || saved === "en") ? saved : ((navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en");
+  if (window.matchMedia("(max-width: 760px)").matches) state.view = "list";
+  $("#yr").textContent = new Date().getFullYear();
+  if (CONFIG.linkedin){ const l = $("#li-btn"); l.href = CONFIG.linkedin; l.hidden = false; }
+  drawWeeks();
+  applyText();
+
+  $$(".lang button").forEach(b => b.addEventListener("click", () => { state.lang = b.dataset.lang; store.set("lang", state.lang); applyText(); }));
+  $("#f-off").addEventListener("change", e => setFilter({off:e.target.value}));
+  $("#f-ind").addEventListener("change", e => setFilter({ind:e.target.value}));
+  $("#f-fn").addEventListener("change",  e => setFilter({fn:e.target.value}));
+  $("#reset").addEventListener("click", () => setFilter({off:"",ind:"",fn:""}));
+  $$(".views button").forEach(b => b.addEventListener("click", () => { state.view = b.dataset.view; render(); }));
+  $$(".refs-link").forEach(b => b.addEventListener("click", () => {
+    setFilter({off:b.dataset.offer, ind:"", fn:""});
+    document.getElementById("references").scrollIntoView();
+  }));
+
+  const g = $("#mgrid");
+  g.addEventListener("click", e => { const d = e.target.closest(".dot"); if (d){ hideTip(); openFiche(d.dataset.id); } });
+  g.addEventListener("pointerover", e => { const d = e.target.closest(".dot"); if (d) showTip(d); });
+  g.addEventListener("pointerout", e => { if (e.target.closest(".dot")) hideTip(); });
+  g.addEventListener("focusin", e => { const d = e.target.closest(".dot"); if (d) showTip(d); });
+  g.addEventListener("focusout", hideTip);
+  window.addEventListener("scroll", hideTip, {passive:true});
+  $("#rlist").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) openFiche(b.dataset.id); });
+
+  $("#fiche-close").addEventListener("click", closeFiche);
+  $("#fiche").addEventListener("click", e => { if (e.target.id === "fiche") closeFiche(); });
+
+  const top = $("#top");
+  const onScroll = () => top.classList.toggle("scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
